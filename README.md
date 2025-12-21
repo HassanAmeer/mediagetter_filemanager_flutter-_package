@@ -1,135 +1,157 @@
-# media_getter
-- Like for filemanager  
+<img src="https://github.com/HassanAmeer/mediagetter_filemanager_flutter_package/blob/main/screenshots/media_getter_banner.png?raw=true" width="100%">
 
-A Flutter plugin for accessing media and files on Android devices using method channels. It provides a simple interface to retrieve images, videos, and other files, along with their metadata, and supports actions like opening and deleting files.
+# media_getter
+
+- 🌍 updated by livedbs (Free Live Database, Storage)
+- https://livedbs.web.app
+
+A comprehensive Flutter plugin for accessing media and files on **Android** and **iOS** devices. It provides a simple, unified interface to retrieve images, videos, audio, documents, and other files, along with their metadata.
+
+**Key Features:**
+*   **Cross-Platform:** Works on Android and iOS.
+*   **Unified API:** Simple methods to get what you need.
+*   **Advanced Filtering:** Filter by date, limit results, sort order, and **keyword search**.
+*   **Internal Permission Handling:** Automatically requests necessary permissions.
+
+![demo](screenshots/demo.png)
 
 ## Features
 
-- Retrieve all images, videos, and files from Android device storage.
-- Access comprehensive metadata for media and files:
-  - D, Name, Path, URI: Unique identifier, file name, file system path, and content URI.
-  - Size and Dimensions: File size (bytes) and image/video dimensions (width/height)
-  - Dates: Creation and modification timestamps.
-  - Creation and modification dates
-  - MIME Type and Extension: File type (e.g., image/jpeg, application/pdf) and extension (e.g., jpg, pdf).
-- Fetch files from the Download folder.
-- Delete files from storage (requires appropriate permissions).
-- Display native Android toast notifications.
-
-### Screenshots
- <img src="https://github.com/HassanAmeer/mediagetter_filemanager_flutter_package/blob/main/screenshots/demo.png?raw=true" style="width:50%">
- [![Media getter Demo](https://github.com/HassanAmeer/mediagetter_filemanager_flutter_package/blob/main/screenshots/demo.png?raw=true)](https://github.com/HassanAmeer/mediagetter_filemanager_flutter_package/)
- <hr>
-
-
-### Installation
-
-Add this to your package's `pubspec.yaml` file:
-
-```yaml
-dependencies:
-  media_getter: ^0.0.1
-```
-
+- **Get All Images:** Fetch images with metadata.
+- **Get All Videos:** Fetch videos with thumbnails/metadata.
+- **Get All Audios:** Fetch audio files.
+- **Get All Documents:** Fetch common document formats (PDF, DOC, XLS, PPT, TXT).
+- **custom Files:** Fetch files by specific extensions.
+- **Get DCIM/Camera Roll:** Access captured photos and videos.
+- **Get Downloads:** Access the Downloads folder (Android) or Documents (iOS).
+- **Search:** Search all media types by filename keyword.
+- **Delete Files:** Delete files from storage (where supported).
+- **Toasts:** Show native toast notifications (Android only).
 
 ## Platform Support
 
-- ✅ Android
-- ❌ iOS (not implemented)
+| Feature | Android | iOS |
+| :--- | :---: | :---: |
+| **All Media Getters** | ✅ | ✅ |
+| **Keyword Search** | ✅ | ✅ |
+| **File Deletion** | ✅ | ✅ |
+| **Toasts** | ✅ | ❌ |
 
-## example usage
+## Setup
 
-### 1. request a permissions thats you need
+### Android
+
+Add the necessary permissions to your `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.your_app">
+
+    <!-- Permissions for Android 12 and below -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- Permissions for Android 13+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Optional: For access to all files (requires special review on Play Store) -->
+    <!-- <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" /> -->
+</manifest>
+```
+
+### iOS
+
+Add the following keys to your `ios/Runner/Info.plist`:
+
+```xml
+<key>NSPhotoLibraryUsageDescription</key>
+<string>This app requires access to the photo library to fetch and display photos and videos.</string>
+```
+
+## Usage
+
+Import the package:
+
 ```dart
-  getPermissions() async {
-    // Request permissions based on Android version
-    // by adding this package
-    // import 'package:permission_handler/permission_handler.dart';
-
-    Map<Permission, PermissionStatus> statuses = await [
-      // 1. 👉🏻 if need all types of file permssions
-      Permission.manageExternalStorage, // For non-media files (Android 11+)
-      //2.  👉🏻 others wise for specific permissions
-      Permission.storage, // For Android 12 and below
-      Permission.photos, // For images (Android 13+)
-      Permission.videos, // For videos (Android 13+)
-      Permission.audio, // For audio (Android 13+)
-    ].request();
-
-
-    // 1. 👉🏻 if need all types of file permssions
-    bool hasFullAccess =
-        statuses[Permission.manageExternalStorage]?.isGranted ?? true;
-
-    // Check if all required permissions are granted
-    // 2. 👉🏻 others wise for specific permissions
-    bool hasStorageAccess = statuses[Permission.storage]?.isGranted ?? false;
-    bool hasMediaAccess =
-        statuses[Permission.photos]?.isGranted ??
-        true && statuses[Permission.videos]!.isGranted ??
-        true && statuses[Permission.audio]!.isGranted ??
-        true;
-
-    if (!hasStorageAccess && !hasMediaAccess && !hasFullAccess) {
-      debugPrint("Required permissions denied");
-      await media_getter().showToast(
-        "Please grant storage permissions",
-        length: ToastLength.long,
-      );
-      return;
-    }
-  }
+import 'package:media_getter/media_getter.dart';
 ```
 
-### 2. get files thast you need 
-- now call any media function thats you need 
+Initialize the instance:
+
 ```dart
- onPressed: () async {
-          var check = await media_getter().getAllImages(
-            orderByDesc: true,
-            // limit: 1,
-            fromDate: DateTime.now().subtract(const Duration(days: 1)),
-          );
-          debugPrint(
-            "👉🏻 getAllImages ${check.map((e) => e.path).toString()}",
-          );
-
-          final limitedVideos = await media_getter().getAllVideos();
-          debugPrint(
-            "👉🏻 limitedVideos ${limitedVideos.map((e) => e.path).toString()}",
-          );
-
-          final getFiles = await media_getter().getAllFiles(
-            fileExtensions: ['pdf', 'txt', 'mp4', 'mp3', 'jpg', 'wav'],
-          );
-          debugPrint("👉🏻 getFiles ${getFiles.map((e) => e.path).toString()}");
-
-          final getDownloadedFiles = await media_getter()
-              .getDownloadFolderItems();
-          debugPrint(
-            "👉🏻 getDownloadedFiles ${getDownloadedFiles.map((e) => e.path).toString()}",
-          );
-
-          // if (getFiles.isNotEmpty) {
-          //   final path = getFiles.first.path ?? getFiles.first.uri;
-          //   // Delete file
-          //   final deleted = await media_getter().deleteFile(filePath: path);
-          //   print("File deleted: $deleted");
-          // }
-
-          await media_getter().showToast(
-            "Found ${getDownloadedFiles.length} files",
-            length: ToastLength.short,
-          );
-        },
+final mediaGetter = MediaGetter();
 ```
-### print result
-```bash
-    I/flutter (10376): 👉🏻 getAllImages (/storage/emulated/0/Download/images.png)
-    I/flutter (10376): 👉🏻 limitedVideos (/storage/emulated/0/Download/file_example_MP4_480_1_5MG.mp4)
-    I/flutter (10376): 👉🏻 media_getter method channel  getAllFiles fileExtensions: [pdf, txt, mp4, mp3, jpg, wav], limit:null,orderByDesc:true 
-    I/flutter (10376): 👉🏻 getFiles (/storage/emulated/0/Documents/Get_Started_With_Smallpdf.pdf, /storage/emulated/0/Download/file_example_MP4_480_1_5MG.mp4, /storage/emulated/0/Download/file_example_MP3_1MG (1).mp3, /storage/emulated/0/Download/file_example_MP3_1MG.mp3, /storage/emulated/0/Download/Get_Started_With_Smallpdf.pdf)
-    I/flutter (10376): 👉🏻 getDownloadedFiles (/storage/emulated/0/Download/images.png, /storage/emulated/0/Download/sample-large-zip-file.zip, /storage/emulated/0/Download/sample-zip-file.zip, ..., /storage/emulated/0/Download/images.jpeg, /storage/emulated/0/Download/download.png)
+
+### 1. Get Images
+
+```dart
+// Get last 10 images containing "vacation" in the name
+final images = await mediaGetter.getAllImages(
+  limit: 10,
+  keyword: "vacation",
+  orderByDesc: true,
+  fromDate: DateTime.now().subtract(const Duration(days: 30)),
+);
+
+for (var img in images) {
+  print("Image: ${img.name}, Path: ${img.uri}");
+}
 ```
-# ScreenShot
- [![Media getter Demo](screenshots/demo.png?raw=true)](https://github.com/HassanAmeer/mediagetter_filemanager_flutter_package/)
+
+### 2. Get Videos
+
+```dart
+final videos = await mediaGetter.getAllVideos();
+```
+
+### 3. Get Audio
+
+```dart
+final audios = await mediaGetter.getAllAudios();
+```
+
+### 4. Get Documents & Files
+
+```dart
+// Get PDF and Text files
+final files = await mediaGetter.getAllFiles(
+  fileExtensions: ['pdf', 'txt'],
+  limit: 20
+);
+
+// OR use the convenience method for common docs
+final docs = await mediaGetter.getAllDocuments();
+```
+
+### 5. Get DCIM (Camera Roll)
+
+```dart
+final dcimItems = await mediaGetter.getDCIM();
+```
+
+### 6. Get Downloads
+
+```dart
+final downloads = await mediaGetter.getDownloadFolderItems();
+```
+
+### 7. Other Actions
+
+```dart
+// Delete a file
+bool deleted = await mediaGetter.deleteFile(filePath: "/path/to/file");
+
+// Show Toast (Android only)
+await mediaGetter.showToast("Files loaded!", length: ToastLength.short);
+```
+
+## Our Other Packages
+
+<img src="screenshots/media_getter_banner.png">
+
+- **[LiveDB](https://pub.dev/packages/livedb)**: A powerful local database with reactive streams.
+- **[Media Link Generator](https://pub.dev/packages/media_link_generator)**: Generate direct download links for cloud storage.
+- **[Contacts Getter](https://pub.dev/packages/contacts_getter)**: Access and manage device contacts.
+- **[Timer Widget](https://pub.dev/packages/timer_widget)**: All-in-one timer/loading widget.

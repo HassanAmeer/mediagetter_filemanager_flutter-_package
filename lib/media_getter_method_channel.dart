@@ -1,15 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'media_getter_platform_interface.dart';
-import 'models/fileModel.dart';
-import 'models/imageModel.dart';
-import 'models/videoModel.dart';
+import 'models/file_model.dart';
+import 'models/image_model.dart';
+import 'models/video_model.dart';
+import 'models/audio_model.dart';
 
-// Enum for toast length
-enum ToastLength { short, long }
-
-/// Implementation of [media_getterPlatform] using method channels to communicate with native Android.
-class MethodChannelmedia_getter extends media_getterPlatform {
+/// Implementation of [MediaGetterPlatform] using method channels to communicate with native Android.
+class MethodChannelMediaGetter extends MediaGetterPlatform {
   /// The method channel used to interact with the native platform.
   @visibleForTesting
   final methodChannel = const MethodChannel('media_getter');
@@ -29,31 +27,28 @@ class MethodChannelmedia_getter extends media_getterPlatform {
     DateTime? fromDate,
     int? limit,
     bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
+    String? keyword,
   }) async {
-    // Prepare arguments for the native method call
     final Map<String, dynamic> arguments = {
       'fromDate': fromDate?.millisecondsSinceEpoch,
       'limit': limit,
       'orderByDesc': orderByDesc,
+      'sortBySize': sortBySize,
+      'sortByName': sortByName,
+      'keyword': keyword,
     };
 
-    // Invoke the native method to get images
     final result = await methodChannel.invokeMethod<List>(
       'getAllImages',
       arguments,
     );
-    debugPrint("👉🏻 getAllImages result: $result");
-
-    // Return empty list if result is null
     if (result == null) return [];
-
-    // Convert native result to ImageModel objects
-    var convertedIntoModel = result.map((e) {
+    return result.map((e) {
       final map = Map<String, dynamic>.from(e as Map);
       return ImageModel.fromMap(map);
     }).toList();
-
-    return convertedIntoModel;
   }
 
   /// Fetches all videos from the device with optional filters.
@@ -62,31 +57,56 @@ class MethodChannelmedia_getter extends media_getterPlatform {
     DateTime? fromDate,
     int? limit,
     bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
+    String? keyword,
   }) async {
-    // Prepare arguments for the native method call
     final Map<String, dynamic> arguments = {
       'fromDate': fromDate?.millisecondsSinceEpoch,
       'limit': limit,
       'orderByDesc': orderByDesc,
+      'sortBySize': sortBySize,
+      'sortByName': sortByName,
+      'keyword': keyword,
     };
 
-    // Invoke the native method to get videos
-    final result = await methodChannel.invokeMethod<List>(
+    final result = await methodChannel.invokeMethod<List<dynamic>>(
       'getAllVideos',
       arguments,
     );
-    debugPrint("👉🏻 getAllVideos result: $result");
+    return result
+            ?.map((e) => VideoModel.fromMap(Map<String, dynamic>.from(e)))
+            .toList() ??
+        [];
+  }
 
-    // Return empty list if result is null
-    if (result == null) return [];
+  /// Fetches all audios from the device with optional filters.
+  @override
+  Future<List<AudioModel>> getAllAudios({
+    DateTime? fromDate,
+    int? limit,
+    bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
+    String? keyword,
+  }) async {
+    final Map<String, dynamic> arguments = {
+      'fromDate': fromDate?.millisecondsSinceEpoch,
+      'limit': limit,
+      'orderByDesc': orderByDesc,
+      'sortBySize': sortBySize,
+      'sortByName': sortByName,
+      'keyword': keyword,
+    };
 
-    // Convert native result to VideoModel objects
-    var convertedIntoModel = result.map((e) {
-      final map = Map<String, dynamic>.from(e as Map);
-      return VideoModel.fromMap(map);
-    }).toList();
-
-    return convertedIntoModel;
+    final result = await methodChannel.invokeMethod<List<dynamic>>(
+      'getAllAudios',
+      arguments,
+    );
+    return result
+            ?.map((e) => AudioModel.fromMap(Map<String, dynamic>.from(e)))
+            .toList() ??
+        [];
   }
 
   /// Fetches all files with specified extensions from the device.
@@ -95,41 +115,64 @@ class MethodChannelmedia_getter extends media_getterPlatform {
     DateTime? fromDate,
     int? limit,
     bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
     List<String> fileExtensions = const ['pdf', 'txt', 'zip'],
+    String? keyword,
   }) async {
-    debugPrint(
-      "👉🏻 getAllFiles fileExtensions: $fileExtensions, limit: $limit, orderByDesc: $orderByDesc",
-    );
-
-    // Validate fileExtensions
     if (fileExtensions.isEmpty) {
       throw ArgumentError('fileExtensions cannot be empty');
     }
 
-    // Prepare arguments for the native method call
     final Map<String, dynamic> arguments = {
       'fromDate': fromDate?.millisecondsSinceEpoch,
       'limit': limit,
       'orderByDesc': orderByDesc,
+      'sortBySize': sortBySize,
+      'sortByName': sortByName,
       'fileExtensions': fileExtensions,
+      'keyword': keyword,
     };
 
-    // Invoke the native method to get files
-    final result = await methodChannel.invokeMethod<List>(
+    final result = await methodChannel.invokeMethod<List<dynamic>>(
       'getAllFiles',
       arguments,
     );
+    return result
+            ?.map((e) => FileModel.fromMap(Map<String, dynamic>.from(e)))
+            .toList() ??
+        [];
+  }
 
-    // Return empty list if result is null
-    if (result == null) return [];
-
-    // Convert native result to FileModel objects
-    var convertedIntoModel = result.map((e) {
-      final map = Map<String, dynamic>.from(e as Map);
-      return FileModel.fromMap(map);
-    }).toList();
-
-    return convertedIntoModel;
+  /// Fetches documents (defined extensions) from the device.
+  @override
+  Future<List<FileModel>> getAllDocuments({
+    DateTime? fromDate,
+    int? limit,
+    bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
+    String? keyword,
+  }) async {
+    final result = await getAllFiles(
+      fromDate: fromDate,
+      limit: limit,
+      orderByDesc: orderByDesc,
+      sortBySize: sortBySize,
+      sortByName: sortByName,
+      keyword: keyword,
+      fileExtensions: [
+        'pdf',
+        'doc',
+        'docx',
+        'xls',
+        'xlsx',
+        'ppt',
+        'pptx',
+        'txt',
+      ],
+    );
+    return result;
   }
 
   /// Fetches files from the Download folder with optional filters.
@@ -138,30 +181,59 @@ class MethodChannelmedia_getter extends media_getterPlatform {
     DateTime? fromDate,
     int? limit,
     bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
+    String? keyword,
   }) async {
-    // Prepare arguments for the native method call
     final Map<String, dynamic> arguments = {
       'fromDate': fromDate?.millisecondsSinceEpoch,
       'limit': limit,
       'orderByDesc': orderByDesc,
+      'sortBySize': sortBySize,
+      'sortByName': sortByName,
+      'keyword': keyword,
     };
 
-    // Invoke the native method to get Download folder files
-    final result = await methodChannel.invokeMethod<List>(
+    final result = await methodChannel.invokeMethod<List<dynamic>>(
       'getDownloadFolderItems',
       arguments,
     );
+    return result
+            ?.map((e) => FileModel.fromMap(Map<String, dynamic>.from(e)))
+            .toList() ??
+        [];
+  }
 
-    // Return empty list if result is null
+  /// Fetches media from DCIM folder.
+  @override
+  Future<List<dynamic>> getDCIM({
+    DateTime? fromDate,
+    int? limit,
+    bool orderByDesc = true,
+    bool sortBySize = false,
+    bool sortByName = false,
+    String? keyword,
+  }) async {
+    final Map<String, dynamic> arguments = {
+      'fromDate': fromDate?.millisecondsSinceEpoch,
+      'limit': limit,
+      'orderByDesc': orderByDesc,
+      'sortBySize': sortBySize,
+      'sortByName': sortByName,
+      'keyword': keyword,
+    };
+
+    final result = await methodChannel.invokeMethod<List>('getDCIM', arguments);
+
     if (result == null) return [];
-
-    // Convert native result to FileModel objects
-    var convertedIntoModel = result.map((e) {
+    return result.map((e) {
       final map = Map<String, dynamic>.from(e as Map);
-      return FileModel.fromMap(map);
+      if (map['mimeType'].toString().startsWith('video/')) {
+        return VideoModel.fromMap(map);
+      } else {
+        return ImageModel.fromMap(map);
+      }
     }).toList();
-
-    return convertedIntoModel;
   }
 
   /// Shows a native Android toast with the specified message and duration.
@@ -178,24 +250,10 @@ class MethodChannelmedia_getter extends media_getterPlatform {
     await methodChannel.invokeMethod('showToast', arguments);
   }
 
-  /// Opens a file using its path via the native platform.
-  // @override
-  // Future<bool> openFile({required String filePath}) async {
-  //   try {
-  //     // Invoke the native method to open the file
-  //     final result = await methodChannel.invokeMethod<bool>('openFile', {'path': filePath});
-  //     return result ?? false;
-  //   } catch (e) {
-  //     debugPrint("👉🏻 openFile error: $e");
-  //     return false;
-  //   }
-  // }
-
   /// Deletes a file using its path via the native platform.
   @override
   Future<bool> deleteFile({required String filePath}) async {
     try {
-      // Invoke the native method to delete the file
       final result = await methodChannel.invokeMethod<bool>('deleteFile', {
         'path': filePath,
       });

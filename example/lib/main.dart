@@ -88,10 +88,9 @@ class _FileManagerHomePageState extends State<FileManagerHomePage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please grant storage permissions')),
       );
-      if (statuses[Permission.storage]?.isPermanentlyDenied ??
-          false ||
-              statuses[Permission.manageExternalStorage]!.isPermanentlyDenied ??
-          false) {
+      if (statuses[Permission.storage]?.isPermanentlyDenied == true ||
+          statuses[Permission.manageExternalStorage]?.isPermanentlyDenied ==
+              true) {
         await openAppSettings(); // Prompt user to enable permissions in settings
       }
       return false;

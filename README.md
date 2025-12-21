@@ -23,7 +23,8 @@
 *   **🎛️ Sorting & Filtering:** Sort by **Name**, **Size**, or **Date**. Filter by extension or folder.
 
 <img src="screenshots/media_getter_banner.png">
--
+
+- Usage Demo
 
 ![demo](screenshots/demo.png)
 

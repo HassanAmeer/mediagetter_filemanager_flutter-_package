@@ -1,4 +1,4 @@
-package com.devbeast.media_getter
+package com.devbeast.mediagetter
 
 import android.content.ContentResolver
 import android.content.ContentUris
@@ -29,7 +29,7 @@ class MediaGetterPlugin : FlutterPlugin, MethodCallHandler {
   override fun onAttachedToEngine(
       @NonNull flutterPluginBinding: FlutterPlugin.FlutterPluginBinding
   ) {
-    channel = MethodChannel(flutterPluginBinding.binaryMessenger, "media_getter")
+    channel = MethodChannel(flutterPluginBinding.binaryMessenger, "mediagetter")
     channel.setMethodCallHandler(this)
     context = flutterPluginBinding.applicationContext
   }

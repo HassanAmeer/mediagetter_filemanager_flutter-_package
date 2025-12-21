@@ -1,4 +1,4 @@
-package com.devbeast.media_getter_example
+package com.devbeast.mediagetter
 
 import io.flutter.embedding.android.FlutterActivity
 

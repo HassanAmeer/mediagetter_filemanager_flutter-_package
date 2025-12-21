@@ -3,12 +3,12 @@
 - 🌍 updated by livedbs (Free Live Database, Storage)
 - https://livedbs.web.app
 
-[![pub package](https://img.shields.io/pub/v/media_getter.svg)](https://pub.dev/packages/media_getter)
+[![pub package](https://img.shields.io/pub/v/mediagetter.svg)](https://pub.dev/packages/mediagetter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **The ultimate Flutter plugin for retrieving images, videos, audio, and files from Android and iOS device storage.**
 
-`media_getter` acts as a powerful **Media Picker** and **File Manager** backend, allowing you to build custom galleries, file explorers, and media selection interfaces with ease. It supports **Android 13+** permissions and **iOS Photo Library** access out of the box.
+`media getter` acts as a powerful **Media Picker** and **File Manager** backend, allowing you to build custom galleries, file explorers, and media selection interfaces with ease. It supports **Android 13+** permissions and **iOS Photo Library** access out of the box.
 
 ## 🚀 Key Features
 
@@ -88,7 +88,7 @@ Add the following keys to your `ios/Runner/Info.plist`:
 Import the package:
 
 ```dart
-import 'package:media_getter/media_getter.dart';
+import 'package:mediagetter/mediagetter.dart';
 ```
 
 Initialize the instance:

@@ -1,10 +1,10 @@
 #
 # To learn more about a Podspec see http://guides.cocoapods.org/syntax/podspec.html.
-# Run `pod lib lint media_getter.podspec` to validate before publishing.
+# Run `pod lib lint mediagetter.podspec` to validate before publishing.
 #
 Pod::Spec.new do |s|
-  s.name             = 'media_getter'
-  s.version          = '0.0.3'
+  s.name             = 'mediagetter'
+  s.version          = '0.0.4'
   s.summary          = 'Retrieve all images, videos, and files from device storage.'
   s.description      = <<-DESC
 Retrieves images, videos, and files.

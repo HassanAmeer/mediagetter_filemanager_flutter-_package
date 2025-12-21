@@ -1,4 +1,4 @@
-name: media_getter
+name: mediagetter
 description: "The ultimate Flutter media picker & file manager. Retrieve images, videos, audio, and documents from Android/iOS. Supports sort, filter, and keyword search."
 version: 0.0.4
 
@@ -24,7 +24,7 @@ dependencies:
   flutter:
     sdk: flutter
   plugin_platform_interface: ^2.1.8
-  permission_handler: ^11.3.1
+  permission_handler: 
 
 dev_dependencies:
   flutter_test:
@@ -49,7 +49,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.devbeast.media_getter
+        package: com.devbeast.mediagetter
         pluginClass: MediaGetterPlugin 
       ios:
         pluginClass: MediaGetterPlugin

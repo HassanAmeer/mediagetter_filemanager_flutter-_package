@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:media_getter/media_getter.dart';
+import 'package:mediagetter/mediagetter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'dart:io'; // For Platform checks
 
@@ -14,7 +14,7 @@ class FileManagerDemoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'File Manager Demo By media_getter',
+      title: 'File Manager Demo By media getter',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.indigo, // Indigo as primary color
@@ -43,7 +43,7 @@ class FileManagerHomePage extends StatefulWidget {
 }
 
 class _FileManagerHomePageState extends State<FileManagerHomePage> {
-  // Lists to store fetched files from media_getter
+  // Lists to store fetched files from mediagetter
   List<dynamic> images = [];
   List<dynamic> videos = [];
   List<dynamic> files = [];
@@ -98,7 +98,7 @@ class _FileManagerHomePageState extends State<FileManagerHomePage> {
     return true;
   }
 
-  /// Fetches files using the media_getter plugin.
+  /// Fetches files using the mediagetter plugin.
   Future<void> _fetchFiles() async {
     setState(() {
       isLoading = true;
@@ -239,7 +239,7 @@ class _FileManagerHomePageState extends State<FileManagerHomePage> {
             : (b.size ?? 0).compareTo(a.size ?? 0),
       );
     }
-    // Date sorting is handled by media_getter
+    // Date sorting is handled by mediagetter
     return filteredFiles;
   }
 

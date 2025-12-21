@@ -4,7 +4,7 @@ import Photos
 
 public class SwiftMediaGetterPlugin: NSObject, FlutterPlugin {
   public static func register(with registrar: FlutterPluginRegistrar) {
-    let channel = FlutterMethodChannel(name: "media_getter", binaryMessenger: registrar.messenger())
+    let channel = FlutterMethodChannel(name: "mediagetter", binaryMessenger: registrar.messenger())
     let instance = SwiftMediaGetterPlugin()
     registrar.addMethodCallDelegate(instance, channel: channel)
   }

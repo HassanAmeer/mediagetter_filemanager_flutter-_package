@@ -1,5 +1,5 @@
 // import 'package:flutter/material.dart';
-// import 'package:media_getter/media_getter.dart';
+// import 'package:mediagetter/mediagetter.dart';
 
 // void main() {
 //   runApp(const MaterialApp(home: TestPkg()));

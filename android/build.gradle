@@ -1,4 +1,4 @@
-group 'com.devbeast.media_getter'
+group 'com.devbeast.mediagetter'
 version '1.0-SNAPSHOT'
 
 buildscript {
@@ -26,7 +26,7 @@ apply plugin: 'kotlin-android'
 
 android {
     compileSdkVersion 34
-    namespace 'com.devbeast.media_getter'
+    namespace 'com.devbeast.mediagetter'
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

@@ -5,14 +5,14 @@
 // platforms in the `pubspec.yaml` at
 // https://flutter.dev/to/pubspec-plugin-platforms.
 
-import 'package:media_getter/models/audio_model.dart';
-import 'package:media_getter/models/file_model.dart';
-import 'package:media_getter/models/image_model.dart';
-import 'package:media_getter/models/video_model.dart';
+import 'package:mediagetter/models/audio_model.dart';
+import 'package:mediagetter/models/file_model.dart';
+import 'package:mediagetter/models/image_model.dart';
+import 'package:mediagetter/models/video_model.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'media_getter_platform_interface.dart';
+import 'mediagetter_platform_interface.dart';
 
-export 'media_getter_platform_interface.dart' show ToastLength;
+export 'mediagetter_platform_interface.dart' show ToastLength;
 
 class MediaGetter {
   Future<String?> getPlatformVersion() {

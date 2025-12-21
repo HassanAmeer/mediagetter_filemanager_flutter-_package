@@ -1,9 +1,9 @@
-import 'package:media_getter/models/file_model.dart';
-import 'package:media_getter/models/video_model.dart';
-import 'package:media_getter/models/audio_model.dart';
+import 'package:mediagetter/models/file_model.dart';
+import 'package:mediagetter/models/video_model.dart';
+import 'package:mediagetter/models/audio_model.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
-import 'media_getter_method_channel.dart';
+import 'mediagetter_method_channel.dart';
 import 'models/image_model.dart';
 
 // Enum for toast length

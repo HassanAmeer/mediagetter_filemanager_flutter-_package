@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'media_getter_platform_interface.dart';
+import 'mediagetter_platform_interface.dart';
 import 'models/file_model.dart';
 import 'models/image_model.dart';
 import 'models/video_model.dart';
@@ -10,7 +10,7 @@ import 'models/audio_model.dart';
 class MethodChannelMediaGetter extends MediaGetterPlatform {
   /// The method channel used to interact with the native platform.
   @visibleForTesting
-  final methodChannel = const MethodChannel('media_getter');
+  final methodChannel = const MethodChannel('mediagetter');
 
   /// Gets the platform version (e.g., Android version).
   @override

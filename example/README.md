@@ -1,6 +1,6 @@
-# media_getter_example
+# mediagetter_example
 
-Demonstrates how to use the media_getter plugin.
+Demonstrates how to use the mediagetter plugin.
 
 ## Getting Started
 

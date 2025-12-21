@@ -1,4 +1,12 @@
+
 ## 0.0.4
+
+*   **New Feature**: Added `sortBySize` and `sortByName` parameters to all getter methods.
+*   **Android**: Implemented native sorting in MediaStore queries for high performance.
+*   **iOS**: Implemented in-memory sorting for files and media assets.
+*   **SEO**: Improved package metadata and documentation for better discoverability.
+*   **Refactor**: Cleaned up internal permission handling logic.
+
 * Added iOS support (Feature parity with Android).
 * Added `getAllAudios()` to fetch audio files.
 * Added `getAllDocuments()` to fetch document files (pdf, doc, xls, ppt, txt).

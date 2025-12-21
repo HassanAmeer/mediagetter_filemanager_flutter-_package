@@ -1,18 +1,28 @@
-<img src="https://github.com/HassanAmeer/mediagetter_filemanager_flutter_package/blob/main/screenshots/media_getter_banner.png?raw=true" width="100%">
-
-# media_getter
+# Media Getter for Flutter
 
 - 🌍 updated by livedbs (Free Live Database, Storage)
 - https://livedbs.web.app
 
-A comprehensive Flutter plugin for accessing media and files on **Android** and **iOS** devices. It provides a simple, unified interface to retrieve images, videos, audio, documents, and other files, along with their metadata.
+[![pub package](https://img.shields.io/pub/v/media_getter.svg)](https://pub.dev/packages/media_getter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Key Features:**
-*   **Cross-Platform:** Works on Android and iOS.
-*   **Unified API:** Simple methods to get what you need.
-*   **Advanced Filtering:** Filter by date, limit results, sort order, and **keyword search**.
-*   **Internal Permission Handling:** Automatically requests necessary permissions.
+**The ultimate Flutter plugin for retrieving images, videos, audio, and files from Android and iOS device storage.**
 
+`media_getter` acts as a powerful **Media Picker** and **File Manager** backend, allowing you to build custom galleries, file explorers, and media selection interfaces with ease. It supports **Android 13+** permissions and **iOS Photo Library** access out of the box.
+
+## 🚀 Key Features
+
+*   **⚡ Cross-Platform:** Seamlessly retrieve media on **Android** and **iOS**.
+*   **🖼️ Gallery Access:** Get all **Images** and **Videos** with metadata (size, dimensions, duration).
+*   **🎵 Audio Retriever:** Fetch music and audio files with album art support.
+*   **📄 Document Scanner:** Automatically find PDFs, Word docs, Excel sheets, and more.
+*   **🔍 Smart Search:** Built-in **keyword search** to find files by name instantly.
+*   **📂 Download Folder:** Access the native Downloads directory on Android.
+*   **📸 DCIM & Camera Roll:** Direct access to camera photos and videos.
+*   **🧹 Storage Management:** Delete files directly from the app (where supported).
+*   **🎛️ Sorting & Filtering:** Sort by **Name**, **Size**, or **Date**. Filter by extension or folder.
+
+<img src="screenshots/media_getter_banner.png">
 ![demo](screenshots/demo.png)
 
 ## Features
